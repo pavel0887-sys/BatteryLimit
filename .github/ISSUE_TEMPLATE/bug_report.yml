@@ -1,0 +1,95 @@
+name: Bug report
+description: Report a problem with detection, Apply, Remove limit, Refresh, or the installer.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include enough detail to reproduce the issue. Review the application log for personal data before attaching it.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: "1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2, x64"
+    validations:
+      required: true
+  - type: input
+    id: laptop
+    attributes:
+      label: Laptop manufacturer and model
+      placeholder: "Dell Latitude 5410"
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend shown in the app
+      options:
+        - Dell
+        - ASUS
+        - Huawei / HONOR
+        - Lenovo ThinkPad
+        - Unsupported / control unavailable
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: dell_module
+    attributes:
+      label: For Dell laptops, is Dell Command | PowerShell Provider installed?
+      options:
+        - "Yes"
+        - "No"
+        - "Not a Dell"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open the app...\n2. Set thresholds...\n3. Click Apply..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the status line or message shown by the app.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Relevant log lines
+      description: Copy relevant lines from C:\ProgramData\BatteryLimit\app.log. Remove anything private.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reviewed the log and removed private information.
+          required: false
+        - label: I searched existing issues for the same problem.
+          required: true

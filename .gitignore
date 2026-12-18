@@ -1,0 +1,18 @@
+# Build output
+/dist/
+
+# Developer and test output
+*.log
+*.tmp
+*.bak
+*.user
+.vs/
+.vscode/
+
+# Proprietary Dell module (do not commit without permission)
+/third_party/DellBIOSProvider/
+
+# Local build artifacts
+*.suo
+*.pdb
+*.cache
